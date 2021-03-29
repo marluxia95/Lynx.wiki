@@ -46,16 +46,16 @@ Function that runs at the last tick.
 
 ## Types
 
-### MESH_2D_SPRITE
+`MESH_2D_SPRITE`\
 A 2D mesh with vertex and texture attributes.
 
-### MESH_3D
+`MESH_3D`\
 A 3D mesh with only vertex attributes.
 
-### MESH_3D_TEXTURED
+`MESH_3D_TEXTURED`\
 A 3D mesh with vertex and texture attributes.
 
-### MESH_3D_TEXTURED_NORMAL
+`MESH_3D_TEXTURED_NORMAL`\
 A 3D mesh with vertex, texture and normal attributes.
 
 ## References
