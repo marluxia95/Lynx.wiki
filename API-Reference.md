@@ -5,6 +5,16 @@
 - [Mesh](#mesh)
   * [Types](#types)
   * [Reference](#reference-1)
+- [Mesh3D](#mesh3d)
+  * [Reference](#reference-2)
+- [Model](#model)
+  * [Reference](#reference-3)
+- [Shader](#shader)
+  * [Reference](#reference-4)
+- [Sprite](#sprite)
+  * [Reference](#reference-5)
+- [Camera](#camera)
+  * [Reference](#reference-6)
 
 ## Game
 
@@ -66,4 +76,106 @@ Creates a mesh object.
 
 `void Render()`\
 Renders the mesh.
+
+## Mesh3D
+
+### Reference
+
+`Mesh3D(vector<Vertex>* vertices, vector<GLuint>* indices, Shader* shader, MeshType type)`\
+Creates a Mesh3D object using vertex and index arrays.
+
+`Mesh3D(Model model, Shader* shader, MeshType type)`\
+Creates a Mesh3D object using a model struct.
+
+`void Render(glm::mat4 projection, glm::mat4 view)`\
+Renders the mesh using projection and view matrices.
+
+`glm::vec3 scale`\
+Mesh scale. Default : `glm::vec3(1.0f)`
+
+`glm::vec3 pos`\
+Mesh position. Default : `glm::vec3(0.0f)`
+
+`glm::vec3 color`\
+Mesh color. Default : `glm::vec3(1.0f)`
+
+## Model
+
+A model is just a struct that stores a vertex and index array. Can be imported from an .obj file.
+
+### Reference
+
+`Model loadModelFromFile(const char* path)`\
+Loads a model from a .obj file.
+
+**DISCLAIMER** Textures and normals aren't supported yet.
+
+## Shader
+
+### Reference
+
+`Shader(const char* vertexPath, const char* fragmentPath)`\
+Loads a shader from a vertex shader file and a fragment shader file.
+
+`Shader(const char* shaderFile)`\
+Loads a shader from a shader file. **Not supported yet**
+
+`void destroy()`\
+Destroys the shader. Always call this when the shader is no longer being used since there is no destructor.
+
+`void setBool(const char* name, bool value)`\
+Sets a boolean uniform.
+
+`void setInt(const char* name, int value)`\
+Sets an integer uniform.
+
+`void setFloat(const char* name, float value)`\
+Sets a float uniform.
+
+`void setVec3(const char* name, float value1, float value2, float value3)`\
+Sets a vec3 uniform using 3 floats.
+
+`void setVec3(const char* name, const glm::vec3 &value)`\
+Sets a vec3 uniform using GLM.
+
+`void setVec4(const char* name, float value1, float value2, float value3, float value4)`\
+Sets a vec4 uniform using 4 floats.
+
+`void setMat4(const char* name, const glm::mat4 &value)`\
+Sets a 4D matrix uniform using GLM.
+
+## Sprite
+
+### Reference
+
+** Coming soon **
+
+## Camera
+
+### Reference 
+
+`Camera(int sizex, int sizey)`\
+Creates a camera with its resolution
+
+`void SetDirection(glm::vec3 direction)`\
+Sets the direction of the camera.
+
+`glm::mat4 GetView()`\
+Returns the camera view.
+
+`glm::mat4 GetProjection()`\
+Returns the camera projection.
+
+`glm::vec3 pos`\
+Camera's position.
+
+`glm::vec3 front`\
+Camera's front vector.
+
+`glm::vec3 up`\ 
+Camera's up vector.
+
+`float FOV`\
+Camera's field of view. Default : 60.
+
 
